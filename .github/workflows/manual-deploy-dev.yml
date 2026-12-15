@@ -25,6 +25,7 @@ on:
         type: string
       java-version:
         required: false
+        default: '21'
         type: string
 
 jobs:

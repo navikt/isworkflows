@@ -9,6 +9,7 @@ on:
       java-version:
         description: Java major version used for the Gradle and Docker builds.
         required: false
+        default: '21'
         type: string
       publish-image:
         required: false
@@ -39,7 +40,7 @@ jobs:
         uses: actions/setup-java@v5.2.0
         with:
           distribution: 'temurin'
-          java-version: ${{ inputs.java-version || '21' }}
+          java-version: ${{ inputs.java-version }}
           cache: 'gradle'
       - name: Gradle wrapper validation
         uses: gradle/actions/wrapper-validation@v6
@@ -62,4 +63,4 @@ jobs:
           team: teamsykefravr
           tag: ${{ inputs.git-ref || github.sha }}
           build_args: |
-            JAVA_VERSION=${{ inputs.java-version || '21' }}
+            JAVA_VERSION=${{ inputs.java-version }}

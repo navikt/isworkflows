@@ -4,6 +4,7 @@ on:
     inputs:
       java-version:
         required: false
+        default: '21'
         type: string
 
 jobs:
@@ -20,7 +21,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: ${{ inputs.java-version || '21' }}
+          java-version: ${{ inputs.java-version }}
 
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@v3

@@ -16,6 +16,7 @@ on:
         type: boolean
       java-version:
         required: false
+        default: '21'
         type: string
 
 jobs:
