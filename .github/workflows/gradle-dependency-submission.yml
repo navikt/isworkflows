@@ -1,6 +1,11 @@
 name: Gradle dependency submission
 on:
   workflow_call:
+    inputs:
+      java-version:
+        required: false
+        default: '21'
+        type: string
 
 jobs:
   build:
@@ -16,7 +21,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: ${{ inputs.java-version }}
 
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@v3

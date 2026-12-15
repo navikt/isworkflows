@@ -13,6 +13,10 @@ on:
       node-version:
         required: false
         type: string
+      java-version:
+        required: false
+        default: '21'
+        type: string
       publish-image:
         required: false
         default: true
@@ -69,6 +73,7 @@ jobs:
     uses: ./.github/workflows/kotlin-build-image.yml
     with:
       git-ref: ${{ needs.resolve-build.outputs.commit }}
+      java-version: ${{ inputs.java-version }}
       publish-image: ${{ inputs.publish-image }}
     secrets: inherit
 

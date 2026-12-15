@@ -14,11 +14,16 @@ on:
         required: false
         default: true
         type: boolean
+      java-version:
+        required: false
+        default: '21'
+        type: string
 
 jobs:
   build-and-publish:
     uses: ./.github/workflows/kotlin-build-image.yml
     with:
+      java-version: ${{ inputs.java-version }}
       publish-image: ${{ !startsWith(github.ref_name, 'dependabot') }}
     secrets: inherit
     permissions:

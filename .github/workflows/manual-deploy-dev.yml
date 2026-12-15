@@ -23,6 +23,10 @@ on:
       node-version:
         required: false
         type: string
+      java-version:
+        required: false
+        default: '21'
+        type: string
 
 jobs:
   check-image:
@@ -72,6 +76,7 @@ jobs:
     with:
       git-ref: ${{ needs.check-image.outputs.commit }}
       build-type: ${{ inputs.build-type }}
+      java-version: ${{ inputs.java-version }}
       node-version: ${{ inputs.node-version }}
     secrets: inherit
     permissions:

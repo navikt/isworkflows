@@ -70,6 +70,16 @@ For a local Docker build, after selecting Node with `nvm use` and building the a
 docker build --build-arg NODE_VERSION="$(node -p 'process.versions.node.split(".")[0]')" .
 ```
 
+## Java version
+
+Kotlin builds use Java 21 by default. Set the optional `java-version` input to use
+another supported major version, such as `25`. The build, deploy, and manual
+deployment workflows forward the input to the Kotlin build workflow. The Gradle
+dependency submission workflow accepts the same input independently.
+
+The selected Java major is passed to both `actions/setup-java` and the Docker
+build as the `JAVA_VERSION` build argument. 
+
 ## Contact
 
 ### For NAV employees
